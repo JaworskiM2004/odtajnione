@@ -491,6 +491,11 @@ async function vote(pass) {
   } catch (e) { vb.style.pointerEvents = ''; l.textContent = '> błąd transmisji. spróbuj ponownie.'; }
 }
 document.querySelectorAll('#vote .vb button').forEach(b => b.onclick = () => vote(b.dataset.v === '1'));
+// ?g = link dla gości (rodzina, znajomi spoza grupy): bez głosowania, żeby nie ruszać wyników komisji
+let GUEST = false;
+try { if (new URLSearchParams(location.search).has('g')) localStorage.setItem('odt_guest', '1'); GUEST = localStorage.getItem('odt_guest') === '1'; } catch (e) {}
+if (GUEST) { $('#vote').classList.remove('locked'); $('#vote .vq').textContent = 'Werdykt wydaje wyłącznie komisja.';
+  $('#vote .vs').textContent = 'twój dostęp: OBSERWATOR. głosowanie zamknięte dla osób spoza komisji.'; $('#vote .vb').remove(); $('#vote .vl').remove(); }
 try { if (localStorage.getItem('odt_seen') === '1') $('#vote').classList.remove('locked');
   if (localStorage.getItem('odt_voted') !== null) { $('#vote .vb').remove(); $('#vote .vs').textContent = 'twój głos jest już w aktach.'; tally(); } } catch (e) {}
 
