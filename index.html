@@ -102,6 +102,32 @@
   .gal figure.blur img { filter: blur(14px) grayscale(1) brightness(.5); }
   .gal figcaption { position: absolute; left: 0; right: 0; bottom: 0; font-size: 10.5px; padding: 6px 8px; background: rgba(0,0,0,.75); color: var(--w); }
   .gal figure.blur figcaption::before { content: "🔒 "; }
+  .gal figure.wide { grid-column: span 2; aspect-ratio: 16/9; }
+  .gal figure:not(.blur):hover img { filter: grayscale(.1) contrast(1.15) brightness(.95); transform: scale(1.04); }
+  .gal img { transition: filter .3s, transform .5s; }
+  .gal figure::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--g);
+    box-shadow: 0 0 14px 2px var(--g); opacity: 0; pointer-events: none; }
+  .gal figure.dec::after { animation: gscan 1.2s ease-in-out forwards; }
+  .gal figure.dec img { animation: gdec 1.2s steps(9) forwards; }
+  .gal figure .ok { position: absolute; top: 42%; left: 50%; transform: translate(-50%,-50%) rotate(-8deg); border: 2px solid var(--g);
+    color: var(--g); font-size: 13px; letter-spacing: 2px; padding: 4px 8px; background: rgba(0,0,0,.6); pointer-events: none;
+    animation: gok 2.2s ease-out forwards; white-space: nowrap; }
+  .gal figure.shake { animation: gshake .35s; }
+  @keyframes gscan { 0% { top: 0; opacity: 1 } 92% { top: calc(100% - 2px); opacity: 1 } 100% { top: calc(100% - 2px); opacity: 0 } }
+  @keyframes gdec {
+    0% { filter: blur(14px) grayscale(1) brightness(.5) } 25% { filter: blur(9px) grayscale(1) brightness(.8) hue-rotate(90deg); transform: translateX(-5px) }
+    45% { filter: blur(5px) contrast(2.2) brightness(1.3) saturate(3); transform: translateX(4px) skewX(-3deg) }
+    65% { filter: blur(2px) grayscale(.3) brightness(1.1); transform: translateX(-2px) } 80% { filter: blur(0) contrast(1.6) brightness(1.4) }
+    100% { filter: grayscale(.5) contrast(1.15) brightness(.8); transform: none } }
+  @keyframes gok { 0% { opacity: 0; transform: translate(-50%,-50%) rotate(-8deg) scale(2.2) } 12% { opacity: 1; transform: translate(-50%,-50%) rotate(-8deg) scale(1) }
+    75% { opacity: 1 } 100% { opacity: 0 } }
+  @keyframes gshake { 0%,100% { transform: none } 25% { transform: translateX(-6px) } 50% { transform: translateX(5px) } 75% { transform: translateX(-3px) } }
+  #lb { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.92); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px; cursor: zoom-out; }
+  #lb[hidden] { display: none; }
+  #lb img { max-width: 100%; max-height: 78vh; border: 1px solid var(--rd); box-shadow: 0 0 40px rgba(255,0,0,.25); animation: lbin .45s cubic-bezier(.2,.9,.3,1.2); }
+  #lb div { margin-top: 12px; font-size: 12px; letter-spacing: 1.5px; color: var(--g); text-align: center; }
+  @keyframes lbin { 0% { opacity: 0; transform: scale(.85); filter: blur(10px) brightness(2) } 60% { filter: blur(0) brightness(1.3) } 100% { opacity: 1; transform: none; filter: none } }
   details { border: 1px solid var(--rdd); margin-bottom: 8px; background: rgba(14,3,4,.85); }
   summary { list-style: none; cursor: pointer; padding: 11px 12px; display: flex; justify-content: space-between; gap: 10px; font-weight: 800; }
   summary::-webkit-details-marker { display: none; }
@@ -125,10 +151,10 @@
     <div id="term"></div>
     <form id="gate" hidden autocomplete="off">
       <div class="dim">// WERYFIKACJA TOŻSAMOŚCI</div>
-      <div class="q">PYTANIE KONTROLNE:<br><span class="big">Czym naprawdę są ptaki?</span></div>
+      <div class="q">DOSTĘP ZASTRZEŻONY:<br><span class="big">Podaj hasło.</span></div>
       <label class="prompt"><span>&gt;</span>
         <input id="pw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
-               enterkeyhint="go" aria-label="Odpowiedź" placeholder="wpisz odpowiedź">
+               enterkeyhint="go" aria-label="Hasło" placeholder="wpisz hasło">
       </label>
       <button class="btn" type="submit">[ ZATWIERDŹ ]</button>
       <div id="msg"></div>
@@ -138,7 +164,7 @@
   <section id="vault" hidden>
     <div class="alarm">⚠ PLIK ZOSTANIE USUNIĘTY ZA <span id="cd">72:00:00</span></div>
     <h1 class="glitch" data-text="ODTAJNIONE">ODTAJNIONE</h1>
-    <div class="sub">AKTA NR 614-911-1729 // KLAUZULA: ŚCIŚLE TAJNE</div>
+    <div class="sub">AKTA NR 530-109-031 // KLAUZULA: ŚCIŚLE TAJNE</div>
 
     <div class="file">
       <div class="fhead"><span>▶ DOWÓD_001.enc</span><span class="rec">● ZASZYFROWANE</span></div>
@@ -166,11 +192,13 @@
     <div class="sect">// ZAŁĄCZNIKI (odszyfrują się po obejrzeniu)</div>
     <div class="gal" id="gal">
       <figure class="blur"><img src="akta/golab_robot.jpg" alt="" loading="lazy"><figcaption>OBIEKT #1 · zakład utylizacji</figcaption></figure>
+      <figure class="blur"><img src="akta/oko.jpg" alt="" loading="lazy"><figcaption>OBIEKT #1 · moduł optyczny</figcaption></figure>
       <figure class="blur"><img src="akta/fabryka.jpg" alt="" loading="lazy"><figcaption>HALA PRODUKCYJNA · 1961</figcaption></figure>
       <figure class="blur"><img src="akta/ptak_wrak.jpg" alt="" loading="lazy"><figcaption>BEEBE · 31.12.2010</figcaption></figure>
+      <figure class="blur wide"><img src="akta/sejsmogram.jpg" alt="" loading="lazy"><figcaption>SEJSMOGRAM · APOLLO 12 · 20.11.1969</figcaption></figure>
       <figure class="blur"><img src="akta/ksiezyc_plan.jpg" alt="" loading="lazy"><figcaption>PROJEKT „ARIADNA” · ZSRR</figcaption></figure>
       <figure class="blur"><img src="akta/glowa.jpg" alt="" loading="lazy"><figcaption>GERBERT · ok. 1000 r.</figcaption></figure>
-      <figure class="blur"><img src="akta/gniezno.jpg" alt="" loading="lazy"><figcaption>GNIEZNO · ROK 1000</figcaption></figure>
+      <figure class="blur wide"><img src="akta/gniezno.jpg" alt="" loading="lazy"><figcaption>GNIEZNO · ROK 1000</figcaption></figure>
     </div>
 
     <div class="sect">// AKTA SPRAWY</div>
@@ -190,6 +218,7 @@
     </footer>
   </section>
 </main>
+<div id="lb" hidden><img alt=""><div></div></div>
 <div class="hint" id="hint">[ dotknij, aby przyspieszyć ]</div>
 
 <script>
@@ -261,9 +290,9 @@ async function boot() {
 
 // ---------- hasło ----------
 const norm = s => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
-const correct = s => /dron|robot/.test(norm(s));
-const WRONG = ['DOSTĘP ODRZUCONY. Dokładnie taką odpowiedź chcieliby usłyszeć.', 'DOSTĘP ODRZUCONY. Po co siedzą na liniach wysokiego napięcia?',
-  'DOSTĘP ODRZUCONY. Podpowiedź: one się ładują.', 'DOSTĘP ODRZUCONY. Zaczyna się na „D”. Kończy na „RONY”.', 'Serio? D-R-O-N-Y.'];
+const correct = s => norm(s) === 'wyzwanie';
+const WRONG = ['DOSTĘP ODRZUCONY. Hasło zna tylko ten, kto dostał link.', 'DOSTĘP ODRZUCONY. Każda próba jest zapisywana.',
+  'DOSTĘP ODRZUCONY. Podpowiedź: to, co właśnie podejmujesz.', 'DOSTĘP ODRZUCONY. Zaczyna się na „W”.', 'Serio? W-Y-Z-W-A-N-I-E.'];
 function flash(c) { const f = $('#flash'); f.className = ''; void f.offsetWidth; f.className = c; }
 
 gate.addEventListener('submit', async e => {
@@ -382,12 +411,28 @@ function play(i) {
 }
 function finished() {
   playing = false; $('#ended').hidden = false; tear(); staticBurst(1.2, .14);
-  document.querySelectorAll('#gal figure').forEach((f, k) => setTimeout(() => { f.classList.remove('blur'); tone(1200, .04, 'square', .02); }, 400 + k * 350));
   try { localStorage.setItem('odt_seen', '1'); } catch (e) {}
+  revealGal();
+}
+// załączniki odszyfrowują się po kolei, gdy galeria jest na ekranie
+function revealGal() {
+  const g = $('#gal'), figs = [...g.querySelectorAll('figure.blur')];
+  const go = () => figs.forEach((f, k) => setTimeout(() => {
+    f.classList.add('dec'); tone(900 + k * 90, .05, 'square', .025); setTimeout(() => tone(1800, .03, 'square', .015), 900);
+    setTimeout(() => { f.classList.remove('blur'); f.insertAdjacentHTML('beforeend', '<span class="ok">ODSZYFROWANO</span>'); }, 1150);
+    setTimeout(() => { f.classList.remove('dec'); f.querySelector('.ok')?.remove(); }, 3500);
+  }, 300 + k * 520));
+  if (!('IntersectionObserver' in window)) return go();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { threshold: .25 });
+  io.observe(g);
 }
 $('#dec').onclick = decrypt;
 $('#again').onclick = () => { $('#ended').hidden = true; V.forEach(v => { v.pause(); v.currentTime = 0; }); play(0); };
-$('#gal').onclick = e => { const f = e.target.closest('figure'); if (f && !f.classList.contains('blur')) window.open(f.querySelector('img').src, '_blank'); };
+$('#gal').onclick = e => { const f = e.target.closest('figure'); if (!f) return;
+  if (f.classList.contains('blur')) { f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); tone(160, .12, 'sawtooth', .03); return; }
+  const lb = $('#lb'); lb.querySelector('img').src = f.querySelector('img').src; lb.querySelector('div').textContent = f.querySelector('figcaption').textContent;
+  lb.hidden = false; tone(1400, .04, 'square', .02); };
+$('#lb').onclick = () => { $('#lb').hidden = true; };
 try { if (localStorage.getItem('odt_seen') === '1') document.querySelectorAll('#gal figure').forEach(f => f.classList.remove('blur')); } catch (e) {}
 
 // ---------- tło ----------
