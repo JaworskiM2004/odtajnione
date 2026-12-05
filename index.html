@@ -1,0 +1,322 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⚠ DOSTĘP ZASTRZEŻONY</title>
+<meta name="description" content="Ten plik nie powinien wyciec. Podaj hasło, zanim go usuną.">
+<meta property="og:title" content="⚠ DOSTĘP ZASTRZEŻONY">
+<meta property="og:description" content="Ten plik nie powinien wyciec. Podaj hasło, zanim go usuną.">
+<meta property="og:image" content="https://jaworskim2004.github.io/odtajnione/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jaworskim2004.github.io/odtajnione/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030603">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --g:#39ff6a; --gd:#23a347; --gdd:#0f4a20; --r:#ff3b3b; --bg:#030603; --w:#dcffe5; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--g);
+    font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+  body { font-size: 15px; line-height: 1.55; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  #matrix { position: fixed; inset: 0; z-index: 0; opacity: .14; transition: opacity 1s; }
+  body.inside #matrix { opacity: .06; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 51;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.8) 100%);
+    animation: flicker 5s infinite; }
+  @keyframes flicker { 0%,100% {opacity:1} 48% {opacity:1} 50% {opacity:.85} 52% {opacity:1} }
+  main { position: relative; z-index: 1; max-width: 640px; margin: 0 auto;
+    padding: max(22px, env(safe-area-inset-top)) 18px 70px; }
+  .line { white-space: pre-wrap; word-break: break-word; min-height: 1.55em; text-shadow: 0 0 6px rgba(57,255,106,.45); }
+  .dim { color: var(--gd); text-shadow: none; }
+  .red { color: var(--r); text-shadow: 0 0 6px rgba(255,59,59,.6); }
+  .w { color: var(--w); }
+  .big { font-size: 18px; font-weight: 700; }
+  .cursor::after { content: "█"; animation: blink 1s steps(1) infinite; margin-left: 2px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hint { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center;
+    font-size: 11px; color: var(--gdd); z-index: 2; letter-spacing: 1px; }
+
+  /* brama */
+  #gate { margin-top: 18px; border: 1px solid var(--gdd); padding: 16px; background: rgba(3,12,5,.75);
+    box-shadow: 0 0 24px rgba(57,255,106,.08) inset; }
+  #gate .q { margin: 6px 0 12px; }
+  .prompt { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--gd); padding: 6px 0; }
+  .prompt span { font-weight: 700; }
+  #pw { flex: 1; background: transparent; border: 0; outline: 0; color: var(--w); font: inherit;
+    font-size: 17px; caret-color: var(--g); padding: 4px 0; }
+  #gate button { margin-top: 14px; width: 100%; background: transparent; color: var(--g); font: inherit; font-weight: 700;
+    letter-spacing: 2px; border: 1px solid var(--g); padding: 11px; cursor: pointer; }
+  #gate button:active { background: var(--g); color: var(--bg); }
+  #msg { margin-top: 12px; }
+  .shake { animation: shake .45s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-9px)} 40%{transform:translateX(8px)}
+    60%{transform:translateX(-6px)} 80%{transform:translateX(4px)} }
+  #flash { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; }
+  #flash.on-r { background: rgba(255,40,40,.28); animation: fl .5s; }
+  #flash.on-g { background: rgba(57,255,106,.35); animation: fl .7s; }
+  @keyframes fl { from { opacity: 1; } to { opacity: 0; } }
+
+  /* sejf */
+  #vault { animation: in .9s ease-out; }
+  @keyframes in { 0% { opacity: 0; filter: blur(6px); transform: scale(1.04); } 100% { opacity: 1; filter: none; transform: none; } }
+  .alarm { border: 1px solid var(--r); color: var(--r); padding: 7px 10px; font-size: 12px; font-weight: 700;
+    letter-spacing: .5px; text-align: center; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { background: rgba(255,59,59,.12); } }
+  .glitch { position: relative; font-size: clamp(36px, 11.5vw, 64px); font-weight: 800; letter-spacing: 3px;
+    margin: 18px 0 2px; color: #effff3; text-shadow: 0 0 14px rgba(57,255,106,.7); line-height: 1.1; }
+  .glitch::before, .glitch::after { content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; text-shadow: none; }
+  .glitch::before { color: var(--r); animation: g1 2.7s infinite steps(1); clip-path: inset(100% 0 0 0); }
+  .glitch::after { color: #2ee6ff; animation: g2 3.3s infinite steps(1); clip-path: inset(100% 0 0 0); }
+  @keyframes g1 { 0% {clip-path:inset(0 0 80% 0);transform:translate(-4px,0)} 6% {clip-path:inset(35% 0 45% 0);transform:translate(3px,0)}
+    12% {clip-path:inset(70% 0 8% 0);transform:translate(-2px,0)} 18%,100% {clip-path:inset(100% 0 0 0)} }
+  @keyframes g2 { 0%,40% {clip-path:inset(100% 0 0 0)} 42% {clip-path:inset(55% 0 25% 0);transform:translate(4px,0)}
+    48% {clip-path:inset(12% 0 70% 0);transform:translate(-3px,0)} 54%,100% {clip-path:inset(100% 0 0 0)} }
+  .sub { font-size: 12px; color: var(--gd); letter-spacing: .5px; }
+  .file { margin: 22px 0 8px; border: 1px solid var(--gdd); background: rgba(3,12,5,.85); }
+  .fhead { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--gdd);
+    font-size: 13px; font-weight: 700; }
+  .rec { color: var(--r); animation: blink 1.2s steps(1) infinite; }
+  .vwrap { position: relative; aspect-ratio: 9 / 16; width: min(100%, calc(78vh * 9 / 16)); margin: 0 auto; background: #000; }
+  .vwrap video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  #pending { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; text-align: center; padding: 20px; }
+  .bar { width: 80%; height: 12px; border: 1px solid var(--gd); padding: 2px; }
+  .bar i { display: block; height: 100%; width: 97%; background: var(--g); box-shadow: 0 0 10px var(--g); animation: stuck 2.4s infinite; }
+  @keyframes stuck { 0%,100% { width: 96.6%; } 50% { width: 97.4%; } }
+  .fmeta { padding: 8px 10px; font-size: 11px; border-top: 1px solid var(--gdd); }
+  .sect { margin: 28px 0 10px; font-size: 13px; letter-spacing: 1px; }
+  details { border: 1px solid var(--gdd); margin-bottom: 8px; background: rgba(3,12,5,.8); }
+  summary { list-style: none; cursor: pointer; padding: 11px 12px; display: flex; justify-content: space-between;
+    gap: 10px; font-weight: 700; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸"; margin-right: 6px; transition: transform .2s; display: inline-block; }
+  details[open] summary::before { transform: rotate(90deg); }
+  summary .t { flex: 1; }
+  .st { font-size: 10.5px; border: 1px solid currentColor; padding: 1px 6px; align-self: center; letter-spacing: 1px; }
+  details p { margin: 0; padding: 0 12px 12px 30px; color: var(--w); font-size: 13.5px; text-shadow: none; }
+  details p b { color: var(--g); }
+  footer { margin-top: 34px; font-size: 11.5px; color: var(--gd); text-align: center; line-height: 1.8; }
+  footer .w { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<div id="flash"></div>
+
+<main>
+  <section id="console">
+    <div id="term"></div>
+    <form id="gate" hidden autocomplete="off">
+      <div class="dim">// WERYFIKACJA TOŻSAMOŚCI</div>
+      <div class="q">PYTANIE KONTROLNE:<br><span class="w big">Czym naprawdę są ptaki?</span></div>
+      <label class="prompt"><span>&gt;</span>
+        <input id="pw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+               enterkeyhint="go" aria-label="Odpowiedź" placeholder="wpisz odpowiedź">
+      </label>
+      <button type="submit">[ ZATWIERDŹ ]</button>
+      <div id="msg"></div>
+    </form>
+  </section>
+
+  <section id="vault" hidden>
+    <div class="alarm">⚠ STRONA ULEGNIE SAMOZNISZCZENIU ZA <span id="cd">72:00:00</span></div>
+    <h1 class="glitch" data-text="ODTAJNIONE">ODTAJNIONE</h1>
+    <div class="sub">AKTA NR 614-911-1729 // KLAUZULA: ŚCIŚLE TAJNE</div>
+
+    <div class="file">
+      <div class="fhead"><span>▶ DOWÓD_001.mp4</span><span class="rec">● REC</span></div>
+      <div class="vwrap">
+        <video id="vid" controls playsinline preload="metadata" src="dowod.mp4"></video>
+        <div id="pending" hidden>
+          <div class="red">ODSZYFROWYWANIE PLIKU…</div>
+          <div class="bar"><i></i></div>
+          <div class="w">97%</div>
+          <div class="dim">Świadek wciąż nagrywa.<br>Wróć wkrótce. Nikomu nie mów.</div>
+        </div>
+      </div>
+      <div class="fmeta dim">nagranie świadka · źródło: ANONIMOWE · nie udostępniać</div>
+    </div>
+
+    <div class="sect dim">// AKTA SPRAWY</div>
+    <details>
+      <summary><span class="t">[#1] PTAKI</span><span class="st">POTWIERDZONE</span></summary>
+      <p>1959–2001: wymiana ok. <b>12 mld</b> ptaków na drony obserwacyjne. Linie wysokiego napięcia = <b>ładowarki</b>.
+         Młodego gołębia nie widział nikt.</p>
+    </details>
+    <details>
+      <summary><span class="t">[#2] KSIĘŻYC</span><span class="st">POTWIERDZONE</span></summary>
+      <p>Apollo 12, 1969: po uderzeniu Księżyc <b>dzwonił jak dzwon</b> prawie godzinę. Gęstość o 40% mniejsza niż Ziemi.
+         Funkcja: <b>przekaźnik</b>.</p>
+    </details>
+    <details>
+      <summary><span class="t">[#3] CZAS</span><span class="st">POTWIERDZONE</span></summary>
+      <p>Lata <b>614–911</b> dopisane. Reforma kalendarza 1582: poprawiono 10 dni zamiast 13. Rzeczywisty rok: <b>1729</b>.</p>
+    </details>
+    <details>
+      <summary><span class="t red">[#4] POWIĄZANIA</span><span class="st red">AKTYWNE</span></summary>
+      <p>Otto III · papież Sylwester II (mechaniczna głowa) · <b>Gniezno, rok 1000</b>. Chrobry wiedział.</p>
+    </details>
+
+    <footer>
+      <div class="w">Nie udostępniaj tego linku. Chyba że ufasz tej osobie bardziej niż gołębiom.</div>
+      połączenie szyfrowane · obserwatorzy w pobliżu: <span id="obs">3</span> 🐦<br>
+      jeśli to czytasz, sprawdź okno.
+    </footer>
+  </section>
+</main>
+<div class="hint" id="hint">[ dotknij, aby przyspieszyć ]</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, skip ? 0 : ms));
+const term = $('#term'), gate = $('#gate'), pw = $('#pw'), msg = $('#msg');
+let skip = false, tries = 0, busy = false;
+const birds = 2 + Math.floor(Math.random() * 6);
+$('#obs').textContent = birds;
+
+// ---------- dźwięk (bez plików) ----------
+let ac;
+function beep(f = 880, d = .08, type = 'square', v = .04, at = 0) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  } catch (e) {}
+}
+
+// ---------- terminal ----------
+function line(cls = '') { const d = document.createElement('div'); d.className = 'line ' + cls; term.appendChild(d); return d; }
+async function type(el, text, speed = 16) {
+  for (let i = 1; i <= text.length; i++) {
+    if (skip) { el.textContent = text; return; }
+    el.textContent = text.slice(0, i); await sleep(speed);
+  }
+}
+async function step(status, text) {
+  const d = line(), tag = document.createElement('span'), t = document.createElement('span');
+  tag.className = 'dim'; tag.textContent = '[ .... ] '; d.append(tag, t);
+  await type(t, text, 14); await sleep(320);
+  const ok = status === 'OK';
+  tag.textContent = ok ? '[  OK  ] ' : '[ WARN ] '; tag.className = ok ? '' : 'red';
+  if (!ok) t.className = 'red';
+}
+
+async function boot() {
+  await sleep(400);
+  await step('OK', 'inicjalizacja bezpiecznego połączenia');
+  await step('OK', 'szyfrowanie kanału: AES-4096');
+  await step('OK', 'maskowanie adresu IP');
+  await step('WARN', `skanowanie otoczenia: wykryto ptaki w pobliżu (${birds})`);
+  await step('OK', 'status: nie zostałeś zauważony. jeszcze.');
+  line(); await sleep(250);
+  await type(line('w big'), 'SERWER: ODTAJNIONE', 30);
+  const p = line('red'); await type(p, 'POZIOM DOSTĘPU: ZASTRZEŻONY', 22);
+  await sleep(400);
+  $('#hint').hidden = true;
+  gate.hidden = false;
+  if (!matchMedia('(pointer: coarse)').matches) pw.focus();
+}
+
+// ---------- hasło ----------
+const norm = s => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+const correct = s => /dron|robot/.test(norm(s));
+const WRONG = [
+  'DOSTĘP ODRZUCONY. Dokładnie taką odpowiedź chcieliby usłyszeć.',
+  'DOSTĘP ODRZUCONY. Pomyśl: po co siedzą na liniach wysokiego napięcia?',
+  'DOSTĘP ODRZUCONY. Podpowiedź: one się ładują. Jak każde urządzenie.',
+  'DOSTĘP ODRZUCONY. Zaczyna się na „D”. Kończy na „RONY”.',
+  'Serio? D-R-O-N-Y.'
+];
+function flash(c) { const f = $('#flash'); f.className = ''; void f.offsetWidth; f.className = c; }
+
+gate.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (busy) return;
+  const v = pw.value.trim();
+  if (!v) { msg.innerHTML = '<div class="line red">Pusto. Jak w środku Księżyca.</div>'; beep(160, .25, 'sawtooth', .05); return; }
+  if (!correct(v)) {
+    const m = WRONG[Math.min(tries, WRONG.length - 1)]; tries++;
+    msg.innerHTML = `<div class="line red">✖ ${m}</div><div class="line dim">próba nr ${tries} zapisana · gołębie zostały powiadomione</div>`;
+    gate.classList.remove('shake'); void gate.offsetWidth; gate.classList.add('shake');
+    flash('on-r'); beep(140, .35, 'sawtooth', .06); pw.select();
+    return;
+  }
+  busy = true; pw.blur();
+  [880, 1175, 1568].forEach((f, i) => beep(f, .09, 'square', .035, i * .1));
+  gate.hidden = true; skip = false;
+  line();
+  const v1 = line(); await type(v1, '> weryfikacja odpowiedzi... ', 18); await sleep(500);
+  v1.insertAdjacentHTML('beforeend', '<b>✔ PRAWIDŁOWA</b>');
+  const bar = line(), N = 20;
+  for (let i = 0; i <= N; i++) {
+    bar.textContent = '> odszyfrowywanie akt [' + '█'.repeat(i) + '░'.repeat(N - i) + '] ' + i * 5 + '%';
+    if (i % 4 === 0) beep(600 + i * 30, .03, 'square', .02);
+    await sleep(45 + Math.random() * 70);
+  }
+  await sleep(300);
+  const g = line('w big'); await type(g, '>>> DOSTĘP PRZYZNANY <<<', 28);
+  flash('on-g'); beep(1568, .25, 'triangle', .05);
+  await sleep(1100);
+  try { sessionStorage.setItem('odt_ok', '1'); } catch (e) {}
+  openVault();
+});
+
+// ---------- sejf ----------
+function openVault() {
+  $('#console').hidden = true; $('#hint').hidden = true;
+  document.body.classList.add('inside');
+  $('#vault').hidden = false; scrollTo(0, 0);
+  countdown();
+  fetch('dowod.mp4', { method: 'HEAD', cache: 'no-store' })
+    .then(r => { if (!r.ok) throw 0; })
+    .catch(() => { $('#vid').hidden = true; $('#pending').hidden = false; });
+}
+function countdown() {
+  const T = 72 * 3600e3, cd = $('#cd');
+  let t0 = Date.now();
+  try { t0 = +localStorage.getItem('odt_t0') || t0; localStorage.setItem('odt_t0', t0); } catch (e) {}
+  (function tick() {
+    const left = T - (Date.now() - t0);
+    if (left <= 0) { cd.parentElement.textContent = '⚠ SAMOZNISZCZENIE ODROCZONE. NIE PYTAJ DLACZEGO.'; return; }
+    const s = Math.floor(left / 1000);
+    cd.textContent = [s / 3600 | 0, (s / 60 | 0) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
+    setTimeout(tick, 1000);
+  })();
+}
+
+// ---------- tło: deszcz znaków ----------
+(function matrix() {
+  const c = $('#matrix'), x = c.getContext('2d'), fs = 16, CH = '0123456789ABCDEF614911172901';
+  let cols, drops;
+  function rs() { c.width = innerWidth; c.height = innerHeight; cols = Math.ceil(c.width / fs);
+    drops = Array.from({ length: cols }, () => Math.random() * -60); }
+  rs(); addEventListener('resize', rs);
+  setInterval(() => {
+    if (document.hidden) return;
+    x.fillStyle = 'rgba(3,6,3,.16)'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = '#39ff6a'; x.font = fs + 'px monospace';
+    for (let i = 0; i < cols; i++) {
+      x.fillText(CH[Math.random() * CH.length | 0], i * fs, drops[i] * fs);
+      if (drops[i] * fs > c.height && Math.random() > .975) drops[i] = 0;
+      drops[i]++;
+    }
+  }, 65);
+})();
+
+// ---------- start ----------
+document.addEventListener('pointerdown', () => { if (gate.hidden && !busy) skip = true; });
+let ok = false; try { ok = sessionStorage.getItem('odt_ok') === '1'; } catch (e) {}
+if (ok || location.hash === '#podglad') openVault(); else boot();
+</script>
+</body>
+</html>
