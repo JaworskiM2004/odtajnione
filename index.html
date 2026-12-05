@@ -400,7 +400,7 @@ function drawDecrypt(p, glitchK) {
 async function decrypt() {
   if (!ready || busy2) return; busy2 = true;
   // odblokowanie odtwarzania z dźwiękiem (iOS): krótki play/pause w geście użytkownika
-  V.forEach((v, i) => { if (!v.src) v.src = PARTS[i] || PARTS[0]; v.muted = true; v.play().then(() => { v.pause(); v.currentTime = 0; v.muted = muted; }).catch(() => {}); });
+  { const v = V[0]; if (!v.src) v.src = PARTS[0]; v.muted = true; v.play().then(() => { v.pause(); v.currentTime = 0; v.muted = muted; }).catch(() => {}); }
   clearTimeout(idleRaf); $('#lock').hidden = true; ['#bar', '#pct', '#declog'].forEach(s => $(s).hidden = false);
   humTo(1); staticBurst(.4, .1);
   let p = 0, li = 0, gk = 0, events = [[.34, 'SYGNAŁ ZAKŁÓCONY', .24], [.78, 'PRÓBA PRZECHWYCENIA', .66]], ei = 0;
@@ -428,13 +428,26 @@ async function decrypt() {
   $('.rec').textContent = '● ODTWARZANIE'; play(0);
 }
 let busy2 = false;
+// jeden element <video> na wszystkie części (dwa naraz psuły obraz na części telefonów: dźwięk szedł, obraz stał)
 function play(i) {
-  cur = i; playing = true; const v = V[i % 2], nx = V[(i + 1) % 2];
-  if (!v.src.endsWith(PARTS[i])) v.src = PARTS[i];
-  v.hidden = false; nx.hidden = true; v.controls = true; v.muted = muted; v.play().catch(() => {});
+  cur = i; playing = true; const v = V[0]; V[1].hidden = true;
+  if (!v.src.endsWith(PARTS[i])) { v.src = PARTS[i]; v.load(); }
+  v.hidden = false; v.controls = true; v.muted = muted; v.play().catch(() => {});
   $('#part').hidden = PARTS.length < 2; $('#part').textContent = `fragment ${i + 1}/${PARTS.length}`;
-  if (PARTS[i + 1]) { nx.src = PARTS[i + 1]; nx.preload = 'auto'; nx.load(); }
-  v.onended = () => { if (PARTS[i + 1]) { v.controls = false; play(i + 1); } else finished(); };
+  v.onended = () => { if (PARTS[i + 1]) { tear(); play(i + 1); } else finished(); };
+  watch(v, i);
+}
+// strażnik: gdy dźwięk idzie, a obraz stoi / odtwarzanie utknęło – przeładuj część od tego samego miejsca
+let wd;
+function watch(v, i) {
+  clearInterval(wd); let lastT = -1, stuck = 0, fixes = 0;
+  wd = setInterval(() => {
+    if (cur !== i || v.paused || v.ended) { stuck = 0; lastT = v.currentTime; return; }
+    const q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality().totalVideoFrames : -1;
+    const frozen = q >= 0 && q === v._q && v.currentTime > lastT + 1.5;
+    stuck = ((v.currentTime === lastT && v.readyState >= 3) || frozen) ? stuck + 1 : 0; v._q = q; lastT = v.currentTime;
+    if (stuck >= 3 && fixes < 3) { fixes++; stuck = 0; const t = v.currentTime; v.load(); v.currentTime = t; v.play().catch(() => {}); }
+  }, 1000);
 }
 function finished() {
   playing = false; $('#ended').hidden = false; tear(); staticBurst(1.2, .14);
@@ -454,7 +467,7 @@ function revealGal() {
   io.observe(g);
 }
 $('#dec').onclick = decrypt;
-$('#again').onclick = () => { $('#ended').hidden = true; V.forEach(v => { v.pause(); v.currentTime = 0; }); play(0); };
+$('#again').onclick = () => { $('#ended').hidden = true; V[0].pause(); play(0); V[0].currentTime = 0; };
 $('#gal').onclick = e => { const f = e.target.closest('figure'); if (!f) return;
   if (f.classList.contains('blur')) { f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); tone(160, .12, 'sawtooth', .03); return; }
   const lb = $('#lb'); lb.querySelector('img').src = f.querySelector('img').src; lb.querySelector('div').textContent = f.querySelector('figcaption').textContent;
