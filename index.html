@@ -469,9 +469,9 @@ function voter() { let v; try { v = localStorage.getItem('odt_voter'); if (!v) {
 async function tally() {
   const r = $('#vr');
   try {
-    const t = await (await fetch(SB + '/rest/v1/rpc/odt_tally', { method: 'POST', headers: sbh, body: '{}' })).json();
+    const t = await (await fetch(SB + '/rest/v1/rpc/odt_tally', { method: 'POST', headers: sbh, body: JSON.stringify({ p: POOL }) })).json();
     const all = Math.max(1, t.tak + t.nie);
-    r.innerHTML = `<div class="dim">> wyniki komisji (${t.tak + t.nie} ${(n => n === 1 ? 'głos' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'głosy' : 'głosów')(t.tak + t.nie)}):</div>
+    r.innerHTML = `<div class="dim">> wyniki ${POOL === 'goscie' ? 'obserwatorów' : 'komisji'} (${t.tak + t.nie} ${(n => n === 1 ? 'głos' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'głosy' : 'głosów')(t.tak + t.nie)}):</div>
       <div class="bar y"><span>ZALICZONE</span><i><b></b></i><em>${t.tak}</em></div>
       <div class="bar n"><span>NIE ZALICZONE</span><i><b></b></i><em>${t.nie}</em></div>`;
     requestAnimationFrame(() => setTimeout(() => { r.querySelector('.y b').style.width = (t.tak / all * 100) + '%'; r.querySelector('.n b').style.width = (t.nie / all * 100) + '%'; }, 60));
@@ -483,7 +483,7 @@ async function vote(pass) {
   tone(pass ? 1200 : 300, .08, 'square', .03); staticBurst(.4, .1);
   await type(l, '> szyfrowanie głosu... przesyłanie...', 16);
   try {
-    const res = await fetch(SB + '/rest/v1/odt_votes', { method: 'POST', headers: { ...sbh, Prefer: 'return=minimal' }, body: JSON.stringify({ voter: voter(), pass: !!pass }) });
+    const res = await fetch(SB + '/rest/v1/odt_votes', { method: 'POST', headers: { ...sbh, Prefer: 'return=minimal' }, body: JSON.stringify({ voter: voter(), pass: !!pass, pula: POOL }) });
     if (!res.ok && res.status !== 409) throw 0;
     try { localStorage.setItem('odt_voted', pass ? '1' : '0'); } catch (e) {}
     vb.remove(); $('#vote .vs').textContent = res.status === 409 ? 'twój głos był już zapisany wcześniej.' : 'głos przyjęty. nie da się go cofnąć.';
@@ -491,11 +491,10 @@ async function vote(pass) {
   } catch (e) { vb.style.pointerEvents = ''; l.textContent = '> błąd transmisji. spróbuj ponownie.'; }
 }
 document.querySelectorAll('#vote .vb button').forEach(b => b.onclick = () => vote(b.dataset.v === '1'));
-// ?g = link dla gości (rodzina, znajomi spoza grupy): bez głosowania, żeby nie ruszać wyników komisji
-let GUEST = false;
-try { if (new URLSearchParams(location.search).has('g')) localStorage.setItem('odt_guest', '1'); GUEST = localStorage.getItem('odt_guest') === '1'; } catch (e) {}
-if (GUEST) { $('#vote').classList.remove('locked'); $('#vote .vq').textContent = 'Werdykt wydaje wyłącznie komisja.';
-  $('#vote .vs').textContent = 'twój dostęp: OBSERWATOR. głosowanie zamknięte dla osób spoza komisji.'; $('#vote .vb').remove(); $('#vote .vl').remove(); }
+// ?g = link dla gości (rodzina, znajomi spoza grupy): głosują w osobnej puli, wyniki komisji zostają czyste
+let POOL = 'wyzwanie';
+try { if (new URLSearchParams(location.search).has('g')) localStorage.setItem('odt_guest', '1'); if (localStorage.getItem('odt_guest') === '1') POOL = 'goscie'; } catch (e) {}
+if (POOL === 'goscie') $('#vote .dim').textContent = '// GŁOSOWANIE OBSERWATORÓW · POZA KOMISJĄ';
 try { if (localStorage.getItem('odt_seen') === '1') $('#vote').classList.remove('locked');
   if (localStorage.getItem('odt_voted') !== null) { $('#vote .vb').remove(); $('#vote .vs').textContent = 'twój głos jest już w aktach.'; tally(); } } catch (e) {}
 
